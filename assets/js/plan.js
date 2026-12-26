@@ -64,8 +64,8 @@ void main() {
     beds = max(beds, inside * ramp(1.7 + soft, 1.7 - soft, tie) * ramp(13.0 + soft, 13.0 - soft, side));
   }
 
-  vec3 light = vec3(0.0085, 0.0340, 0.0375) * beds * (0.35 + gravel * 0.5);
-  light += vec3(0.030, 0.092, 0.097) * rails;
+  vec3 light = vec3(0.0125, 0.0195, 0.0400) * beds * (0.35 + gravel * 0.5);
+  light += vec3(0.048, 0.068, 0.125) * rails;
 
   for (int k = 0; k < uLights; k++) {
     int on = int(uLight[k].y + 0.5);
@@ -187,7 +187,7 @@ export class FlatPlan {
       for (const side of [-7.5, 7.5]) {
         pen.beginPath();
         for (let x = Math.max(0, track.span[0]); x <= Math.min(this.width, track.span[1]); x += 6) pen.lineTo(x, heightAt(track, x) + side);
-        pen.strokeStyle = '#2c5a60';
+        pen.strokeStyle = '#44557d';
         pen.lineWidth = 2;
         pen.stroke();
       }

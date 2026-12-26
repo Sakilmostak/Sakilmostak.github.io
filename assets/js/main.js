@@ -99,9 +99,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 const onScroll = () => {
-  const line = 40;
-  const under = sections.findLast((section) => section.getBoundingClientRect().top <= line) ?? sections[0];
-  bar.classList.toggle('is-panel', under.dataset.tone === 'panel');
   bar.classList.toggle('is-scrolled', window.scrollY > 24);
   const middle = window.innerHeight * 0.4;
   const here = sections.findLast((section) => section.getBoundingClientRect().top <= middle);

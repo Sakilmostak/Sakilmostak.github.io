@@ -18,28 +18,29 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  --night: #06191c;
-  --night-raised: #0b262a;
-  --night-line: #1d4247;
-  --lamp: #f2f6ee;
-  --lamp-dim: #9db4b0;
+  /* Black with a little blue in it. "Dusk" is the bluer shade behind the middle of the page. */
+  --night: #05070d;
+  --night-raised: #0e1525;
+  --night-line: #232f4a;
+  --dusk: #0a101f;
+  --dusk-raised: #141d33;
+  --dusk-line: #2a3756;
+  --dusk-mark: #475678;
+
+  --lamp: #f3f5fb;
+  --lamp-dim: #a1abc2;
+  --ink: #070a12;
 
   --amber: #ffb35c;
   --clear: #4be3a0;
   --stop: #ff6a55;
+  --lit: #2fc98b;
+  --steel: #5c6d96;
 
-  --panel: #d7e0d6;
-  --panel-raised: #e6ece4;
-  --panel-line: #aebdb0;
-  --panel-mark: #92a698;
-  --ink: #0b2528;
-  --ink-dim: #3f5855;
-  --lit: #00744a;
-
-  --line-payments: #00875f;
-  --line-agents: #cf4a12;
-  --line-data: #2f55d4;
-  --line-web: #a8328f;
+  --line-payments: #1fae7a;
+  --line-agents: #ef7038;
+  --line-data: #6189ff;
+  --line-web: #cf62ba;
 
   --text: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
   --plate: "National Park", "Special Gothic", "Helvetica Neue", Arial, sans-serif;
@@ -49,22 +50,17 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-[data-tone="night"] {
-  --fg: var(--lamp);
-  --fg-dim: var(--lamp-dim);
-  --rule: var(--night-line);
+[data-tone] {
   --accent: var(--amber);
-  color: var(--fg);
+  color: var(--lamp);
+}
+
+[data-tone="night"] {
   background-color: var(--night);
 }
 
-[data-tone="panel"] {
-  --fg: var(--ink);
-  --fg-dim: var(--ink-dim);
-  --rule: var(--panel-line);
-  --accent: var(--lit);
-  color: var(--fg);
-  background-color: var(--panel);
+[data-tone="dusk"] {
+  background-color: var(--dusk);
 }
 
 /* ---------- Base ---------- */
@@ -192,7 +188,7 @@ a:hover {
 .lead {
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
   line-height: 1.45;
-  color: var(--fg-dim);
+  color: var(--lamp-dim);
   max-width: 36em;
   text-wrap: balance;
 }
@@ -244,7 +240,7 @@ a:hover {
 
 @media (hover: hover) {
   .key--quiet:hover {
-    background: #113338;
+    background: #17213a;
     box-shadow: inset 0 0 0 1px var(--amber);
   }
 }
@@ -283,15 +279,15 @@ a:hover {
   gap: 1.5rem;
   padding: 1.1rem max(var(--gap), calc((100% - 77.5rem) / 2));
   color: var(--lamp);
-  transition: color 0.3s, background-color 0.3s;
+  transition: background-color 0.3s;
 }
 
 .bar::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 -1.25rem;
-  background: linear-gradient(var(--night) 66%, rgb(6 25 28 / 0));
+  inset: 0 0 -2rem;
+  background: linear-gradient(var(--night) 58%, rgb(5 7 13 / 0));
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -299,14 +295,6 @@ a:hover {
 
 .bar.is-scrolled::before {
   opacity: 1;
-}
-
-.bar.is-panel {
-  color: var(--ink);
-}
-
-.bar.is-panel::before {
-  background: linear-gradient(var(--panel) 66%, rgb(215 224 214 / 0));
 }
 
 .bar-name {
@@ -477,7 +465,7 @@ a:hover {
   bottom: 0;
   width: 3px;
   margin-left: -1.5px;
-  background: linear-gradient(#3b6166, #14353a);
+  background: linear-gradient(#50618a, #1a2540);
 }
 
 .signal-head {
@@ -485,8 +473,8 @@ a:hover {
   inset: 0 0 auto;
   height: 2.4rem;
   border-radius: 0.6rem;
-  background: #03100f;
-  box-shadow: 0 0 0 1px #2a4c50;
+  background: #03050a;
+  box-shadow: 0 0 0 1px #303e60;
 }
 
 .signal-lamp {
@@ -496,7 +484,7 @@ a:hover {
   height: 0.72rem;
   margin-left: -0.36rem;
   border-radius: 50%;
-  background: #14282a;
+  background: #182136;
   transition: background-color 0.2s, box-shadow 0.2s;
 }
 
@@ -575,7 +563,7 @@ a:hover {
 .is-close .signal-text {
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
-  background: rgb(4 19 21 / 0.72);
+  background: rgb(4 6 11 / 0.74);
 }
 
 .is-close .hero-foot {
@@ -587,7 +575,7 @@ a:hover {
   position: absolute;
   z-index: -1;
   inset: -2.25rem 0 0;
-  background: linear-gradient(rgb(6 25 28 / 0), rgb(6 25 28 / 0.84) 42%, var(--night));
+  background: linear-gradient(rgb(5 7 13 / 0), rgb(5 7 13 / 0.84) 42%, var(--night));
 }
 
 /* ---------- One in five ---------- */
@@ -641,7 +629,7 @@ a:hover {
 }
 
 .piece-body p {
-  color: var(--fg-dim);
+  color: var(--lamp-dim);
   text-wrap: pretty;
 }
 
@@ -742,14 +730,14 @@ html:not(.js) .demo {
 
 .t-buffer {
   fill: none;
-  stroke: #4a7a80;
+  stroke: #6a7ca6;
   stroke-width: 5;
   stroke-linecap: round;
 }
 
 .t-link {
   fill: none;
-  stroke: #2d5358;
+  stroke: #36466a;
   stroke-width: 1.5;
 }
 
@@ -763,8 +751,8 @@ html:not(.js) .demo {
 }
 
 .t-lamp {
-  fill: #0d2a2e;
-  stroke: #2d5358;
+  fill: #0f172a;
+  stroke: #36466a;
   stroke-width: 1.5;
   transition: fill 0.18s, stroke 0.18s;
 }
@@ -835,7 +823,7 @@ html:not(.js) .demo {
   border: 0;
   border-radius: 50%;
   background: none;
-  box-shadow: inset 0 0 0 1.5px rgb(242 246 238 / 0.42);
+  box-shadow: inset 0 0 0 1.5px rgb(243 245 251 / 0.42);
   transition: box-shadow 0.2s;
 }
 
@@ -845,7 +833,7 @@ html:not(.js) .demo {
   border: 0;
   border-radius: 50%;
   background: none;
-  box-shadow: inset 0 0 0 1.5px rgb(242 246 238 / 0.42);
+  box-shadow: inset 0 0 0 1.5px rgb(243 245 251 / 0.42);
 }
 
 .vault-range:hover::-webkit-slider-thumb {
@@ -885,7 +873,7 @@ html:not(.js) .demo {
   left: -0.5px;
   top: -6.6rem;
   bottom: 0;
-  border-left: 1px dashed #39636a;
+  border-left: 1px dashed #435480;
 }
 
 .vault-zones strong {
@@ -918,7 +906,7 @@ html:not(.js) .demo {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border: 1px solid var(--night-line);
   border-radius: 8px;
-  background: #041315;
+  background: #03050a;
   overflow: hidden;
 }
 
@@ -954,7 +942,7 @@ html:not(.js) .demo {
 
 @media (hover: hover) {
   .desk-row:hover {
-    background: #0a2327;
+    background: #0b1120;
     color: var(--lamp);
   }
 }
@@ -983,7 +971,7 @@ html:not(.js) .demo {
   border-radius: 50%;
   font-weight: 600;
   font-size: 0.95rem;
-  color: #04211a;
+  color: #03150e;
   background: var(--clear);
 }
 
@@ -1089,6 +1077,7 @@ html:not(.js) .demo {
 
 .pulls {
   padding-block: var(--section) 0;
+  background-image: linear-gradient(var(--night), rgb(5 7 13 / 0) 26rem);
 }
 
 .chart {
@@ -1116,7 +1105,7 @@ html:not(.js) .chart {
   min-height: 2.75rem;
   padding: 0.4rem 1rem 0.4rem 0.8rem;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 1px var(--panel-line);
+  box-shadow: inset 0 0 0 1px var(--dusk-line);
   font: 500 1.03rem/1.2 var(--plate);
   transition: background-color 0.15s, box-shadow 0.15s;
 }
@@ -1127,28 +1116,28 @@ html:not(.js) .chart {
   height: 0.72rem;
   border-radius: 50%;
   background: transparent;
-  box-shadow: inset 0 0 0 2px var(--panel-mark);
+  box-shadow: inset 0 0 0 2px var(--dusk-mark);
   transition: background-color 0.15s, box-shadow 0.15s;
 }
 
 @media (hover: hover) {
   .chip:hover {
-    background: var(--panel-raised);
+    background: var(--dusk-raised);
   }
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--panel-raised);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--dusk-raised);
+  box-shadow: inset 0 0 0 1px var(--lamp);
 }
 
 .chip[aria-pressed="true"]::before {
   background: var(--lit);
-  box-shadow: 0 0 0 3px rgb(0 116 74 / 0.2);
+  box-shadow: 0 0 0.8rem rgb(47 201 139 / 0.75);
 }
 
 .chip span {
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1178,14 +1167,14 @@ html:not(.js) .chart {
   display: block;
   margin-top: 0.3rem;
   font-weight: 500;
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
 }
 
 .marks {
   display: flex;
   align-items: flex-end;
   height: clamp(3.6rem, 6.6vw, 5.4rem);
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 2px solid var(--steel);
 }
 
 .mark {
@@ -1202,13 +1191,13 @@ html:not(.js) .chart {
   display: block;
   width: calc(100% - max(1px, 22%));
   height: var(--tall);
-  background: var(--panel-mark);
+  background: var(--dusk-mark);
   transition: background-color 0.18s;
 }
 
 .mark.is-repeat::before {
   background: none;
-  box-shadow: inset 0 0 0 1px var(--panel-mark);
+  box-shadow: inset 0 0 0 1px var(--dusk-mark);
 }
 
 .mark.is-lit::before {
@@ -1222,8 +1211,8 @@ html:not(.js) .chart {
 
 .mark.is-read::before,
 .mark:focus-visible::before {
-  background: var(--ink);
-  box-shadow: 0 0 0 2px var(--ink);
+  background: var(--lamp);
+  box-shadow: 0 0 0 2px var(--lamp);
 }
 
 .mark:focus-visible {
@@ -1232,7 +1221,7 @@ html:not(.js) .chart {
 
 .chart-key {
   margin-top: 1.4rem;
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
   font-size: 1.05rem;
   max-width: 48em;
 }
@@ -1246,7 +1235,8 @@ html:not(.js) .chart {
   margin-top: 1.5rem;
   padding: 1.1rem 1.4rem;
   border-radius: 6px;
-  background: var(--ink);
+  background: var(--dusk-raised);
+  box-shadow: inset 0 0 0 1px var(--dusk-line);
   color: var(--lamp);
 }
 
@@ -1299,20 +1289,20 @@ html:not(.js) .chart {
 }
 
 .m-stop {
-  fill: var(--panel);
-  stroke: var(--ink);
+  fill: var(--dusk);
+  stroke: var(--lamp);
   stroke-width: 3.5;
   transition: stroke 0.25s;
 }
 
 .m-name {
   font: 600 16.5px/1 var(--plate);
-  fill: var(--ink);
+  fill: var(--lamp);
   transition: fill 0.25s;
 }
 
 .m-walk {
-  stroke: var(--ink);
+  stroke: var(--lamp);
   stroke-width: 3;
   stroke-dasharray: 0.1 8;
   stroke-linecap: round;
@@ -1324,12 +1314,12 @@ html:not(.js) .chart {
 
 .map.has-pick [data-on]:not(.is-picked) .m-stop,
 .map.has-pick .m-stop[data-on]:not(.is-picked) {
-  stroke: #869c91;
+  stroke: var(--dusk-mark);
 }
 
 .map.has-pick [data-on]:not(.is-picked) .m-name,
 .map.has-pick .m-name[data-on]:not(.is-picked) {
-  fill: #6b8379;
+  fill: #8391b2;
 }
 
 .map-lines {
@@ -1337,7 +1327,7 @@ html:not(.js) .chart {
 }
 
 .line {
-  --colour: var(--ink);
+  --colour: var(--lamp);
 }
 
 .line[data-line="payments"] { --colour: var(--line-payments); }
@@ -1403,7 +1393,7 @@ html:not(.js) .chart {
 }
 
 .line dd {
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
   line-height: 1.4;
 }
 
@@ -1411,6 +1401,7 @@ html:not(.js) .chart {
 
 .past {
   padding-block: var(--section);
+  background-image: linear-gradient(rgb(5 7 13 / 0) calc(100% - 24rem), var(--night));
 }
 
 .past-grid {
@@ -1427,11 +1418,11 @@ html:not(.js) .chart {
 }
 
 .timetable tbody tr {
-  border-top: 1px solid var(--panel-line);
+  border-top: 1px solid var(--dusk-line);
 }
 
 .timetable tbody tr:last-child {
-  border-bottom: 1px solid var(--panel-line);
+  border-bottom: 1px solid var(--dusk-line);
 }
 
 .timetable tbody th {
@@ -1439,18 +1430,18 @@ html:not(.js) .chart {
   padding: 1.05rem 1.25rem 1.05rem 0;
   vertical-align: top;
   font: 500 1.05rem/1.45 var(--plate);
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
 }
 
 .timetable td {
   padding: 1rem 0 1.1rem;
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
 }
 
 .timetable strong {
   display: block;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--lamp);
 }
 
 .own {
@@ -1459,11 +1450,11 @@ html:not(.js) .chart {
 
 .own li {
   padding: 1rem 0 1.1rem;
-  border-top: 1px solid var(--panel-line);
+  border-top: 1px solid var(--dusk-line);
 }
 
 .own li:last-child {
-  border-bottom: 1px solid var(--panel-line);
+  border-bottom: 1px solid var(--dusk-line);
 }
 
 .own a,
@@ -1472,7 +1463,7 @@ html:not(.js) .chart {
 }
 
 .own p {
-  color: var(--ink-dim);
+  color: var(--lamp-dim);
 }
 
 /* ---------- Contact ---------- */
@@ -1486,6 +1477,12 @@ html:not(.js) .chart {
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
+}
+
+/* The sky fades in from the page above it. */
+.yard--end {
+  -webkit-mask-image: linear-gradient(transparent, #000 38%);
+  mask-image: linear-gradient(transparent, #000 38%);
 }
 
 .yard--end.is-still {
@@ -1723,8 +1720,8 @@ html:not(.js) .chart {
   }
 
   [data-tone] {
-    --fg: #000;
-    --fg-dim: #333;
+    --lamp: #000;
+    --lamp-dim: #333;
     color: #000;
     background: none;
   }

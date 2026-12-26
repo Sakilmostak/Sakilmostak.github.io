@@ -40,13 +40,13 @@ void main() {
   vec2 v = p - uVanish;
   float below = -v.y;
 
-  // Night air: petrol overhead, mist on the horizon, and a warm glow far away
+  // Night air: blue-black overhead, mist on the horizon, and a warm glow far away
   // where the payouts come from.
   float mist = noise(vec2(v.x * 1.7 + uTime * 0.018, v.y * 9.0)) * 0.6
              + noise(vec2(v.x * 4.1 - uTime * 0.026, v.y * 21.0 + 7.0)) * 0.4;
   float haze = exp(-abs(v.y) * 8.5);
-  vec3 air = mix(vec3(0.0011, 0.0060, 0.0076), vec3(0.0024, 0.0165, 0.0200), exp(-max(v.y, 0.0) * 2.1));
-  air += vec3(0.0035, 0.0330, 0.0375) * haze * (0.55 + 0.9 * mist) * exp(-abs(v.x) * 0.42);
+  vec3 air = mix(vec3(0.0012, 0.0017, 0.0033), vec3(0.0024, 0.0045, 0.0125), exp(-max(v.y, 0.0) * 2.1));
+  air += vec3(0.0050, 0.0125, 0.0400) * haze * (0.55 + 0.9 * mist) * exp(-abs(v.x) * 0.42);
   float glow = length(v * vec2(0.62, 2.9));
   air += LAMP * exp(-glow * 4.6) * (0.10 + 0.20 * mist);
   air += vec3(1.0, 0.70, 0.36) * exp(-glow * 19.0) * 0.85;
@@ -67,7 +67,7 @@ void main() {
     float gravel = mix(0.52, 0.10 + grit * grit * 2.0, near);
 
     float far = 1.0 - exp(-z * 0.085);
-    vec3 ground = vec3(0.0007, 0.0042, 0.0053) * (0.5 + gravel);
+    vec3 ground = vec3(0.0009, 0.0015, 0.0036) * (0.5 + gravel);
 
     float rails = 0.0;
     float beds = 0.0;
@@ -105,8 +105,8 @@ void main() {
       fire += red * bar * shut * (1.5 + flash * 5.0);
     }
 
-    ground += vec3(0.0045, 0.0230, 0.0260) * beds * (0.25 + gravel * 0.75);
-    ground += vec3(0.0260, 0.0820, 0.0860) * rails * (0.55 + far * 0.6);
+    ground += vec3(0.0065, 0.0110, 0.0270) * beds * (0.25 + gravel * 0.75);
+    ground += vec3(0.0400, 0.0580, 0.1080) * rails * (0.55 + far * 0.6);
     ground = mix(ground, air, far) + fire;
 
     // The lights themselves ride a little above the rails.
@@ -243,7 +243,7 @@ export class Yard extends Surface {
     };
   }
 
-  draw(sim, floor = [6, 25, 28]) {
+  draw(sim, floor = [5, 7, 13]) {
     const { gl, at } = this;
     this.sway.x += (this.pointer.x - this.sway.x) * 0.045;
     this.sway.y += (this.pointer.y - this.sway.y) * 0.045;

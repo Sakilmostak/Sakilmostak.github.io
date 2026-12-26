@@ -10,7 +10,7 @@ export const TINT = {
   clear: [0.13, 0.95, 0.52],
   lamp: [1, 0.88, 0.7],
 };
-const FLOOR = [0.0018, 0.0097, 0.0116];
+const FLOOR = [0.0015, 0.0021, 0.0040];
 
 class Light {
   constructor(stage, { track, x, tint = TINT.amber, tail = 120, dir = 1 }) {

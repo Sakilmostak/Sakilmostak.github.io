@@ -49,7 +49,7 @@ void main() {
   }
 
   float rail = ramp(1.7 + soft, 1.7 - soft, abs(abs(y) - half_ * 0.5));
-  light += vec3(0.034, 0.105, 0.110) * rail;
+  light += vec3(0.056, 0.078, 0.140) * rail;
 
   float along = uFront - p.x;
   vec3 lamp = vec3(1.0, 0.56, 0.20);
@@ -83,7 +83,7 @@ function drawFlat(root) {
       pen.fillStyle = RECOVERED.has(i) ? '#4be3a0' : '#4d2620';
       pen.fillRect((i + 0.29) * pitch, 44, pitch * 0.42, height - 88);
     }
-    pen.fillStyle = '#2c5a60';
+    pen.fillStyle = '#44557d';
     const reach = (height / 2 - 44) / 2;
     for (const side of [-reach, reach]) pen.fillRect(0, height / 2 + side - 1.7, width, 3.4);
   }).observe(root);
@@ -113,7 +113,7 @@ export function startTies(root) {
     gl.uniform1f(at.uCount, count);
     gl.uniform1fv(at.uBack, back);
     gl.uniform1f(at.uFront, front * surface.width);
-    gl.uniform3f(at.uFloor, 0.0018, 0.0097, 0.0116);
+    gl.uniform3f(at.uFloor, 0.0015, 0.0021, 0.0040);
     surface.fill();
   };
 
