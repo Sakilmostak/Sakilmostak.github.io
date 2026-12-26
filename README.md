@@ -2,7 +2,9 @@
 
 My portfolio: https://sakilmostak.github.io
 
-It's plain HTML, CSS and JavaScript with no build step. The railway scenes are WebGL shaders written by hand, so there are no models, textures or libraries to download.
+This site was created by [Claude](https://claude.ai), Anthropic's AI model. Claude designed it, wrote the code and the words, and drew the scenes, with me giving direction. The work it shows is mine, and the links go to the real pull requests.
+
+It's plain HTML, CSS and JavaScript with no build step. The railway and town scenes are custom WebGL shaders, so there are no models, textures or libraries to download.
 
 ## What's moving
 
