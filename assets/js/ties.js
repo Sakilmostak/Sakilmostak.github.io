@@ -39,8 +39,8 @@ void main() {
     if (i < 0 || i >= int(uCount)) continue;
     float across = p.x - (float(i) + 0.5) * pitch;
     float past = max(abs(y) - half_, 0.0);
-    float body = smoothstep(max(pitch * 0.21, 0.7) + soft, max(pitch * 0.21, 0.7) - soft, abs(across))
-               * smoothstep(half_ + soft, half_ - soft, abs(y));
+    float body = ramp(max(pitch * 0.21, 0.7) + soft, max(pitch * 0.21, 0.7) - soft, abs(across))
+               * ramp(half_ + soft, half_ - soft, abs(y));
     float back = uBack[i];
     light += red * body * (1.0 - back) * (0.026 + 0.052 * gravel);
     light += mix(green, vec3(1.0), 0.28) * body * back * (0.85 + 0.35 * gravel);
@@ -48,7 +48,7 @@ void main() {
     light += green * back * exp(-reach / spill) * (gravel * 0.20 + 0.03);
   }
 
-  float rail = smoothstep(1.7 + soft, 1.7 - soft, abs(abs(y) - half_ * 0.5));
+  float rail = ramp(1.7 + soft, 1.7 - soft, abs(abs(y) - half_ * 0.5));
   light += vec3(0.034, 0.105, 0.110) * rail;
 
   float along = uFront - p.x;
@@ -60,7 +60,7 @@ void main() {
   light += lamp * exp(-length(vec2(along, y)) / 62.0) * gravel * 0.42;
   light += mix(lamp, vec3(1.0), 0.35) * rail * (along > 0.0 ? exp(-along / 210.0) : exp(along / 70.0)) * 1.1;
 
-  light *= smoothstep(0.0, 46.0, min(p.y, uSize.y - p.y));
+  light *= ramp(0.0, 46.0, min(p.y, uSize.y - p.y));
   light = 1.0 - exp(-light * 1.25);
   pixel = vec4(toScreen(uFloor + light) + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }`;

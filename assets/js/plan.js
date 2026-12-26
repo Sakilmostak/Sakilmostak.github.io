@@ -59,9 +59,9 @@ void main() {
     if (uSpan[i].z < 0.5) continue;
     float inside = step(uSpan[i].x, along) * step(along, uSpan[i].y);
     float side = abs(d);
-    rails = max(rails, inside * smoothstep(1.0 + soft, 1.0 - soft, abs(side - 7.5)));
+    rails = max(rails, inside * ramp(1.0 + soft, 1.0 - soft, abs(side - 7.5)));
     float tie = abs(fract(along / 8.5) - 0.5) * 8.5;
-    beds = max(beds, inside * smoothstep(1.7 + soft, 1.7 - soft, tie) * smoothstep(13.0 + soft, 13.0 - soft, side));
+    beds = max(beds, inside * ramp(1.7 + soft, 1.7 - soft, tie) * ramp(13.0 + soft, 13.0 - soft, side));
   }
 
   vec3 light = vec3(0.0085, 0.0340, 0.0375) * beds * (0.35 + gravel * 0.5);
@@ -102,11 +102,11 @@ void main() {
 
   vec2 bar = p - uBar.xy;
   vec3 red = vec3(1.0, 0.085, 0.04);
-  light += red * uBar.z * smoothstep(1.9 + soft, 1.9 - soft, abs(bar.x)) * smoothstep(19.0 + soft, 19.0 - soft, abs(bar.y)) * (1.4 + uBar.w * 3.0);
+  light += red * uBar.z * ramp(1.9 + soft, 1.9 - soft, abs(bar.x)) * ramp(19.0 + soft, 19.0 - soft, abs(bar.y)) * (1.4 + uBar.w * 3.0);
   light += red * uBar.z * exp(-abs(bar.x) / 26.0) * exp(-bar.y * bar.y / 900.0) * gravel * (0.30 + uBar.w * 0.8);
 
-  light *= smoothstep(0.0, 58.0, min(p.y, uSize.y - p.y));
-  light *= smoothstep(0.0, uFade.x, p.x + 0.5) * smoothstep(0.0, uFade.y, uSize.x - p.x + 0.5);
+  light *= ramp(0.0, 58.0, min(p.y, uSize.y - p.y));
+  light *= ramp(0.0, uFade.x, p.x + 0.5) * ramp(0.0, uFade.y, uSize.x - p.x + 0.5);
   light = 1.0 - exp(-light * 1.25);
   vec3 shown = toScreen(uFloor + light);
   shown += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.0004, dot(light, vec3(1.0)));

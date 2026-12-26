@@ -45,11 +45,12 @@ const footer = attempt('Footer', () => startDepartures($('[data-yard-end]')));
 
 let last = performance.now();
 const frame = (now) => {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const gap = (now - last) / 1000;
+  const dt = Math.min(0.05, gap); // after a pause, carry on rather than jump
   last = now;
   if (!still.matches) {
     sim.step(dt);
-    hero?.frame(dt);
+    hero?.frame(gap);
     footer?.(dt);
   }
   requestAnimationFrame(frame);

@@ -150,13 +150,14 @@ export class Hero {
     }
   }
 
-  frame(dt) {
+  /** Runs every animation frame. `gap` is how long the last one took, in seconds. */
+  frame(gap) {
     if (!this.yard) return;
     this.autopilot();
     if (!this.visible) return;
     this.draw();
     this.count();
-    this.pace(dt);
+    this.pace(gap);
   }
 
   draw() {
@@ -169,15 +170,30 @@ export class Hero {
     });
   }
 
-  /** Draws fewer pixels if the device can't keep up. */
-  pace(dt) {
-    this.frames.push(dt);
+  /**
+   * Draws fewer pixels if the device can't keep up. If two steps down make no
+   * difference, something else sets the pace, such as a phone saving battery,
+   * so the picture goes back to full sharpness.
+   */
+  pace(gap) {
+    if (this.settled || gap > 0.5) return;
+    this.frames.push(gap);
     if (this.frames.length < 45) return;
     const middle = this.frames.sort((a, b) => a - b)[22];
     this.frames = [];
-    if (middle > 1 / 42 && this.yard.scale > 0.55) {
-      this.yard.setScale(Math.max(0.55, this.yard.scale * 0.78));
-      this.draw();
+    if (middle <= 1 / 42) return;
+
+    const { yard } = this;
+    this.start ??= { middle, scale: yard.scale, steps: 0 };
+    if (this.start.steps === 2 && middle > this.start.middle * 0.85) {
+      yard.setScale(this.start.scale);
+      this.settled = true;
+    } else if (yard.scale > 0.55) {
+      yard.setScale(Math.max(0.55, yard.scale * 0.78));
+      this.start.steps++;
+    } else {
+      this.settled = true;
     }
+    this.draw();
   }
 }

@@ -30,8 +30,8 @@ const vec3 LAMP = vec3(1.0, 0.56, 0.20);
 
 ${SHARED}
 vec2 turnsAt(float z) {
-  return vec2(1.0 - smoothstep(uTurns.y, uTurns.x, z),
-              1.0 - smoothstep(uTurns.w, uTurns.z, z));
+  return vec2(1.0 - ramp(uTurns.y, uTurns.x, z),
+              1.0 - ramp(uTurns.w, uTurns.z, z));
 }
 
 void main() {
@@ -62,7 +62,7 @@ void main() {
     vec2 turns = turnsAt(z);
 
     // Gravel, which only shows where light falls on it.
-    float near = 1.0 - smoothstep(0.012, 0.055, pxX);
+    float near = 1.0 - ramp(0.012, 0.055, pxX);
     float grit = noise(vec2(x, z) * 46.0) * 0.55 + noise(vec2(x, z) * 101.0) * 0.45;
     float gravel = mix(0.52, 0.10 + grit * grit * 2.0, near);
 
@@ -81,12 +81,12 @@ void main() {
       float edge = abs(side - GAUGE);
       float width = 0.0062;
       float seen = max(width, soft * 0.7);
-      float rail = smoothstep(seen + soft * 0.65, seen - soft * 0.65, edge) * min(1.0, 1.6 * width / seen);
+      float rail = ramp(seen + soft * 0.65, seen - soft * 0.65, edge) * min(1.0, 1.6 * width / seen);
       rails = max(rails, rail);
 
       float tie = abs(fract(z / 0.105) - 0.5) * 2.0;
-      float ties = smoothstep(0.50, 0.62 + min(0.35, pxZ * 9.0), tie) * (1.0 - smoothstep(0.022, 0.060, pxZ));
-      beds = max(beds, ties * smoothstep(0.158, 0.146, side));
+      float ties = ramp(0.50, 0.62 + min(0.35, pxZ * 9.0), tie) * (1.0 - ramp(0.022, 0.060, pxZ));
+      beds = max(beds, ties * ramp(0.158, 0.146, side));
 
       // Long-exposure light left on the track by whatever just passed.
       fire += LAMP * rail * uHeat[i] * 0.30;
@@ -94,14 +94,14 @@ void main() {
 
       // Each provider's signal lights its own patch of ground.
       float reach = z - uGateZ;
-      float across = exp(-pow(side / 0.30, 2.0));
+      float across = exp(-square(side / 0.30));
       float shut = uGate[i].x;
       float flash = uGate[i].y;
       vec3 red = vec3(1.0, 0.075, 0.035);
       vec3 clear = vec3(0.07, 0.92, 0.46);
       fire += red * shut * across * exp(-abs(reach) / 0.34) * (0.16 + flash * 0.75) * gravel;
       fire += clear * (1.0 - shut) * across * exp(-abs(reach) / 0.28) * (0.010 + flash * 0.34) * gravel;
-      float bar = smoothstep(0.011 + pxZ, 0.0, abs(reach)) * smoothstep(0.215, 0.200, side);
+      float bar = ramp(0.011 + pxZ, 0.0, abs(reach)) * ramp(0.215, 0.200, side);
       fire += red * bar * shut * (1.5 + flash * 5.0);
     }
 
@@ -128,7 +128,7 @@ void main() {
         : exp(along / (0.030 + px * zl * zl / uCamera));
       float wide = max(0.0125, soft * 0.85);
       float core = exp(-off * off / (wide * wide)) * min(1.0, 0.030 / wide);
-      float bloom = 1.0 / (1.0 + pow(off / 0.040, 2.0));
+      float bloom = 1.0 / (1.0 + square(off / 0.040));
       bloom *= bloom;
       vec3 hot = mix(tint, vec3(1.0, 0.90, 0.74), 0.55);
       light += hot * core * trail * power * 5.2;
@@ -157,13 +157,13 @@ void main() {
     float power = uTint[k].a;
     vec3 tint = uTint[k].rgb;
     light += tint * power * size * 0.0052 / (reach * reach + 0.0011 * size + 0.00003) * exp(-reach * 3.4) * 0.30;
-    light += vec3(1.0, 0.92, 0.80) * power * exp(-pow(reach / (0.0026 + 0.015 * size), 2.0)) * 2.6;
+    light += vec3(1.0, 0.92, 0.80) * power * exp(-square(reach / (0.0026 + 0.015 * size))) * 2.6;
   }
 
   // Film-like shoulder, then a little grain so the dark areas never band.
   light = 1.0 - exp(-light * 1.25);
   light = toScreen(light);
-  float settle = smoothstep(0.0, 0.17, gl_FragCoord.y / uSize.y);
+  float settle = ramp(0.0, 0.17, gl_FragCoord.y / uSize.y);
   light = mix(uFloor, light, settle);
   light += (hash(gl_FragCoord.xy + fract(uTime) * 61.7) - 0.5) / 160.0;
   pixel = vec4(light, 1.0);
