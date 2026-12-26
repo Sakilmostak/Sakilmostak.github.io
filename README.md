@@ -1,14 +1,31 @@
-# Sakilmostak.github.io
-This is an StopWatch website for casual and atheletes alike.
+# sakilmostak.github.io
 
-Contains all the required features like start,stop and reset.
+My portfolio: https://sakilmostak.github.io
 
-But wait, you got an extra feature, LEAPS!
-     Leaps have been added to record in runtime so you can count a leap without stopping the timer.
-     
- Times are recorded in minutes, seconds and milliseconds, so dont worry if you want to measure to the edge!
+It's plain HTML, CSS and JavaScript with no build step. The railway scenes are WebGL shaders written by hand, so there are no models, textures or libraries to download.
 
-Structure:
-     index.html contains the html for the website |
-     mystyle.css contains the styling | 
-     mechanism.js is used for scripting(adding functionality)
+## What's moving
+
+- The yard at the top is a small model of payout routing (`assets/js/sim.js`). Take a provider offline and its payouts turn back and find another track.
+- The audit trail further down lists the events of that same model.
+- The lock, card-testing guard and vault demos each model a change I shipped in [Hyperswitch](https://github.com/juspay/hyperswitch), and link to it.
+
+Visitors who ask for less motion get still pictures, and the page works without WebGL.
+
+## Run it
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Update it
+
+- Words: `index.html`
+- Pull requests: `assets/data/pulls.json`, oldest first. Each row is number, repository, title, area, year, whether it repeats an earlier change, and lines changed. The total also appears in the heading and description in `index.html`.
+- Colours and type: the top of `assets/css/site.css`
+
+## Fonts
+
+[Special Gothic](https://github.com/AlistairMcCready/Special-Gothic) and [National Park](https://github.com/benhoepner/National-Park), both under the SIL Open Font License. The licences are in `assets/fonts`.
