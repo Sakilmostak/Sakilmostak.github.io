@@ -1603,8 +1603,8 @@ html:not(.js) .chart {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: max(43rem, 100vh);
-  min-height: max(43rem, 100svh);
+  min-height: max(38rem, 100vh);
+  min-height: max(38rem, 100svh);
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
@@ -1631,6 +1631,7 @@ html:not(.js) .chart {
   opacity: 1;
 }
 
+html:not(.js) .town,
 .town.is-still {
   background: url("../img/town.webp") 50% 100% / cover;
 }
