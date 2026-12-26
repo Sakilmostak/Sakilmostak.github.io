@@ -8,7 +8,8 @@ It's plain HTML, CSS and JavaScript with no build step. The railway scenes are W
 
 - The yard at the top is a small model of payout routing (`assets/js/sim.js`). Take a provider offline and its payouts turn back and find another track.
 - The audit trail further down lists the events of that same model.
-- The lock, card-testing guard and vault demos each model a change I shipped in [Hyperswitch](https://github.com/juspay/hyperswitch), and link to it.
+- The Google Pay demo does real cryptography (`assets/js/token.js`). The browser locks a token with throwaway keys, then opens it with the same steps as the decryptor I wrote for [Hyperswitch](https://github.com/juspay/hyperswitch).
+- The lock, card-testing guard and vault demos each model a change I shipped in Hyperswitch, and link to it.
 
 Visitors who ask for less motion get still pictures, and the page works without WebGL.
 

@@ -83,20 +83,33 @@
   </div>
 </section>
 
-<section class="return" data-tone="night" aria-labelledby="return-title">
-  <div class="wrap return-grid">
-    <h2 class="display" id="return-title">One in <span class="kern">f</span>ive failed payments comes back.</h2>
-    <p class="lead">The retry services I built at Juspay recover 20% of failed payments, inside strict time limits.</p>
-  </div>
-  <div class="ties" data-ties role="img" aria-label="Failed payments drawn as railway ties. One in five lights up as recovered."></div>
-</section>
-
 <section class="work" id="work" data-tone="night" aria-labelledby="work-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display" id="work-title">What I’ve built</h2>
       <p class="lead">Each demo is a small model of something I shipped. The links go to the real code.</p>
     </div>
+
+    <article class="piece piece--wide" aria-labelledby="gpay-title">
+      <div class="piece-text">
+        <h3 class="piece-title" id="gpay-title">Google Pay arrives locked</h3>
+        <div class="piece-body">
+          <p>Google Pay sends a locked token instead of a card. I wrote the flow that opens it inside Hyperswitch, using the merchant’s own keys. It only unlocks the card once the token proves that Google sent it and nobody changed it.</p>
+          <ul class="proofs">
+            <li><a href="https://github.com/juspay/hyperswitch/pull/6991">Google Pay decrypt flow, #6991</a></li>
+            <li><a href="https://github.com/juspay/hyperswitch/pull/7140">Google Pay sessions, #7140</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="demo demo--gpay" data-demo="gpay">
+        <div class="sealed" data-sealed></div>
+        <div class="demo-controls">
+          <button class="key key--quiet" type="button" data-run>Send a payment</button>
+          <button class="key key--quiet" type="button" data-change>Change one character</button>
+          <p class="demo-say" data-say aria-live="off">This one is real. Your browser makes a locked token, then opens it the way Hyperswitch does.</p>
+        </div>
+      </div>
+    </article>
 
     <article class="piece piece--wide" aria-labelledby="lock-title">
       <div class="piece-text">
@@ -183,7 +196,7 @@
   </div>
 </section>
 
-<section class="pulls" id="pulls" data-tone="dusk" aria-labelledby="pulls-title">
+<section class="pulls" id="pulls" data-tone="panel" aria-labelledby="pulls-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display" id="pulls-title">338 pull requests, all public</h2>
@@ -199,7 +212,7 @@
   </div>
 </section>
 
-<section class="stack" id="stack" data-tone="dusk" aria-labelledby="stack-title">
+<section class="stack" id="stack" data-tone="panel" aria-labelledby="stack-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display" id="stack-title">What I work with</h2>
@@ -252,7 +265,7 @@
   </div>
 </section>
 
-<section class="past" id="experience" data-tone="dusk" aria-labelledby="past-title">
+<section class="past" id="experience" data-tone="panel" aria-labelledby="past-title">
   <div class="wrap past-grid">
     <div>
       <h2 class="display display--small" id="past-title">Where I’ve worked</h2>
@@ -266,7 +279,7 @@
           </tr>
           <tr>
             <th scope="row">May 2024 to April 2026</th>
-            <td><strong>Associate Software Developer, Juspay</strong> Payment retries, the first external vault support, the audit trail and Google Pay decryption.</td>
+            <td><strong>Associate Software Developer, Juspay</strong> Google Pay decryption, the first external vault support and the payout audit trail.</td>
           </tr>
           <tr>
             <th scope="row">April 2023 to April 2024</th>

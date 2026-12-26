@@ -18,29 +18,30 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  /* Black with a little blue in it. "Dusk" is the bluer shade behind the middle of the page. */
+  /* The night sections: black with a little blue in it. */
   --night: #05070d;
   --night-raised: #0e1525;
   --night-line: #232f4a;
-  --dusk: #0a101f;
-  --dusk-raised: #141d33;
-  --dusk-line: #2a3756;
-  --dusk-mark: #52628a;
-
   --lamp: #f3f5fb;
   --lamp-dim: #a1abc2;
-  --ink: #070a12;
 
   --amber: #ffb35c;
   --clear: #4be3a0;
   --stop: #ff6a55;
-  --lit: #2fc98b;
-  --steel: #5c6d96;
 
-  --line-payments: #1fae7a;
-  --line-agents: #ef7038;
-  --line-data: #6189ff;
-  --line-web: #cf62ba;
+  /* The day sections: a cool, pale enamel. */
+  --panel: #dce2ed;
+  --panel-raised: #ebeff7;
+  --panel-line: #b4bed2;
+  --panel-mark: #7e8cab;
+  --ink: #0a1020;
+  --ink-dim: #434f69;
+  --lit: #00744a;
+
+  --line-payments: #00875f;
+  --line-agents: #cf4a12;
+  --line-data: #2f55d4;
+  --line-web: #a8328f;
 
   --text: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
   --plate: "National Park", "Special Gothic", "Helvetica Neue", Arial, sans-serif;
@@ -50,17 +51,22 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-[data-tone] {
-  --accent: var(--amber);
-  color: var(--lamp);
-}
-
 [data-tone="night"] {
+  --fg: var(--lamp);
+  --fg-dim: var(--lamp-dim);
+  --rule: var(--night-line);
+  --accent: var(--amber);
+  color: var(--fg);
   background-color: var(--night);
 }
 
-[data-tone="dusk"] {
-  background-color: var(--dusk);
+[data-tone="panel"] {
+  --fg: var(--ink);
+  --fg-dim: var(--ink-dim);
+  --rule: var(--panel-line);
+  --accent: var(--lit);
+  color: var(--fg);
+  background-color: var(--panel);
 }
 
 /* ---------- Base ---------- */
@@ -174,11 +180,6 @@ a:hover {
   text-wrap: balance;
 }
 
-/* At this spacing the f and i in "five" touch. */
-.kern {
-  letter-spacing: 0.012em;
-}
-
 .display--small {
   font-size: clamp(1.9rem, 3.1vw, 2.75rem);
   line-height: 1.02;
@@ -188,7 +189,7 @@ a:hover {
 .lead {
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
   line-height: 1.45;
-  color: var(--lamp-dim);
+  color: var(--fg-dim);
   max-width: 36em;
   text-wrap: balance;
 }
@@ -256,15 +257,12 @@ a:hover {
 
 /* Section links land on the section itself: each one starts with its own space. */
 
+.work,
 .pulls,
 .stack,
 .past,
 .end {
   scroll-margin-top: -5.5rem;
-}
-
-.work {
-  scroll-margin-top: 1.5rem;
 }
 
 /* ---------- Top bar ---------- */
@@ -279,15 +277,15 @@ a:hover {
   gap: 1.5rem;
   padding: 1.1rem max(var(--gap), calc((100% - 77.5rem) / 2));
   color: var(--lamp);
-  transition: background-color 0.3s;
+  transition: color 0.3s, background-color 0.3s;
 }
 
 .bar::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 -2rem;
-  background: linear-gradient(var(--night) 58%, rgb(5 7 13 / 0));
+  inset: 0 0 -1.25rem;
+  background: linear-gradient(var(--night) 66%, rgb(5 7 13 / 0));
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -295,6 +293,14 @@ a:hover {
 
 .bar.is-scrolled::before {
   opacity: 1;
+}
+
+.bar.is-panel {
+  color: var(--ink);
+}
+
+.bar.is-panel::before {
+  background: linear-gradient(var(--panel) 66%, rgb(220 226 237 / 0));
 }
 
 .bar-name {
@@ -578,36 +584,10 @@ a:hover {
   background: linear-gradient(rgb(5 7 13 / 0), rgb(5 7 13 / 0.84) 42%, var(--night));
 }
 
-/* ---------- One in five ---------- */
-
-.return {
-  padding-block: clamp(5rem, 9vw, 8.5rem) var(--section);
-}
-
-.return-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  gap: 1.5rem var(--gap);
-  align-items: end;
-}
-
-.ties {
-  position: relative;
-  height: clamp(9.5rem, 14vw, 13rem);
-  margin-top: clamp(1.5rem, 3vw, 3rem);
-}
-
-.ties canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 /* ---------- Work ---------- */
 
 .work {
-  padding-block: 0 var(--section);
+  padding-block: clamp(5rem, 9vw, 8.5rem) var(--section);
 }
 
 .piece--wide,
@@ -629,7 +609,7 @@ a:hover {
 }
 
 .piece-body p {
-  color: var(--lamp-dim);
+  color: var(--fg-dim);
   text-wrap: pretty;
 }
 
@@ -718,6 +698,7 @@ a:hover {
   color: var(--lamp);
 }
 
+.demo--gpay .demo-say,
 .demo--guard .demo-say {
   flex-basis: 100%;
 }
@@ -888,6 +869,159 @@ html:not(.js) .demo {
 }
 
 .vault-zones span {
+  color: var(--lamp-dim);
+}
+
+/* Google Pay */
+
+.sealed {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+  gap: 2rem var(--gap);
+  align-items: center;
+}
+
+.check {
+  position: relative;
+  padding: 0 0 1.5rem 2.6rem;
+  color: var(--lamp-dim);
+  font: 500 1.02rem/1.4 var(--plate);
+}
+
+.check:last-child {
+  padding-bottom: 0;
+}
+
+.check strong {
+  display: block;
+  font: 600 1.18rem/1.35 var(--text);
+  transition: color 0.2s;
+}
+
+.check::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.22rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #0f172a;
+  box-shadow: 0 0 0 1.5px #36466a;
+  transition: background-color 0.18s, box-shadow 0.18s;
+}
+
+.check:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.7rem - 1px);
+  top: 1.75rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: #232f4a;
+  transition: background-color 0.3s;
+}
+
+.check[data-state] strong {
+  color: var(--lamp);
+}
+
+.check[data-state="on"]::before {
+  background: #ffe6c4;
+  box-shadow: 0 0 0 1.5px var(--amber), 0 0 1.2rem var(--amber);
+}
+
+.check[data-state="passed"]::before {
+  background: #b9f7d9;
+  box-shadow: 0 0 0 1.5px var(--clear), 0 0 1.2rem rgb(75 227 160 / 0.7);
+}
+
+.check[data-state="passed"]::after {
+  background: rgb(75 227 160 / 0.6);
+}
+
+.check[data-state="failed"]::before {
+  background: #ffc9c0;
+  box-shadow: 0 0 0 1.5px var(--stop), 0 0 1.4rem var(--stop);
+}
+
+/* The token itself, one cell to a character. */
+
+.wall {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0.7rem, 1fr));
+  font: 500 0.97rem/1.55rem var(--plate);
+  text-align: center;
+  color: #46557c;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wall-field {
+  display: contents;
+  color: #6c7dab;
+}
+
+.wall-field[data-state="on"] {
+  color: var(--amber);
+}
+
+.wall-field[data-state="failed"] {
+  color: #c4503f;
+}
+
+.wall b {
+  font-weight: inherit;
+  transition: color 0.35s;
+}
+
+.wall .is-changed,
+.wall .is-changed:hover {
+  color: #fff;
+  background: var(--stop);
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .wall-field b:hover {
+    color: #fff;
+    background: #2a3756;
+    transition: none;
+  }
+}
+
+/* Unlocked: the middle of the wall clears, from the centre outwards. */
+
+.sealed.is-open .wall b {
+  color: rgb(76 92 136 / calc((var(--from-middle) - 0.74) * 5));
+  transition-delay: calc(var(--from-middle) * 0.35s);
+}
+
+.wall-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.7rem;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sealed.is-open .wall-card {
+  visibility: visible;
+  transition: visibility 0s 0.25s;
+}
+
+.wall-number {
+  font: 500 clamp(1.35rem, 3.15vw, 2.8rem)/1.1 var(--text);
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  text-shadow: 0 0 2.4rem rgb(255 179 92 / 0.5);
+}
+
+.wall-rest {
   color: var(--lamp-dim);
 }
 
@@ -1077,7 +1211,6 @@ html:not(.js) .demo {
 
 .pulls {
   padding-block: var(--section) 0;
-  background-image: linear-gradient(var(--night), rgb(5 7 13 / 0) 26rem);
 }
 
 .chart {
@@ -1105,7 +1238,7 @@ html:not(.js) .chart {
   min-height: 2.75rem;
   padding: 0.4rem 1rem 0.4rem 0.8rem;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 1px var(--dusk-line);
+  box-shadow: inset 0 0 0 1px var(--panel-line);
   font: 500 1.03rem/1.2 var(--plate);
   transition: background-color 0.15s, box-shadow 0.15s;
 }
@@ -1116,28 +1249,28 @@ html:not(.js) .chart {
   height: 0.72rem;
   border-radius: 50%;
   background: transparent;
-  box-shadow: inset 0 0 0 2px var(--dusk-mark);
+  box-shadow: inset 0 0 0 2px var(--panel-mark);
   transition: background-color 0.15s, box-shadow 0.15s;
 }
 
 @media (hover: hover) {
   .chip:hover {
-    background: var(--dusk-raised);
+    background: var(--panel-raised);
   }
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--dusk-raised);
-  box-shadow: inset 0 0 0 1px var(--lamp);
+  background: var(--panel-raised);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .chip[aria-pressed="true"]::before {
   background: var(--lit);
-  box-shadow: 0 0 0.8rem rgb(47 201 139 / 0.75);
+  box-shadow: 0 0 0 3px rgb(0 116 74 / 0.2);
 }
 
 .chip span {
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1167,14 +1300,14 @@ html:not(.js) .chart {
   display: block;
   margin-top: 0.3rem;
   font-weight: 500;
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
 }
 
 .marks {
   display: flex;
   align-items: flex-end;
   height: clamp(3.6rem, 6.6vw, 5.4rem);
-  border-bottom: 2px solid var(--steel);
+  border-bottom: 3px solid var(--ink);
 }
 
 .mark {
@@ -1191,13 +1324,13 @@ html:not(.js) .chart {
   display: block;
   width: calc(100% - max(1px, 22%));
   height: var(--tall);
-  background: var(--dusk-mark);
+  background: var(--panel-mark);
   transition: background-color 0.18s;
 }
 
 .mark.is-repeat::before {
   background: none;
-  box-shadow: inset 0 0 0 1px var(--dusk-mark);
+  box-shadow: inset 0 0 0 1px var(--panel-mark);
 }
 
 .mark.is-lit::before {
@@ -1211,8 +1344,8 @@ html:not(.js) .chart {
 
 .mark.is-read::before,
 .mark:focus-visible::before {
-  background: var(--lamp);
-  box-shadow: 0 0 0 2px var(--lamp);
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 .mark:focus-visible {
@@ -1221,7 +1354,7 @@ html:not(.js) .chart {
 
 .chart-key {
   margin-top: 1.4rem;
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
   font-size: 1.05rem;
   max-width: 48em;
 }
@@ -1235,8 +1368,7 @@ html:not(.js) .chart {
   margin-top: 1.5rem;
   padding: 1.1rem 1.4rem;
   border-radius: 6px;
-  background: var(--dusk-raised);
-  box-shadow: inset 0 0 0 1px var(--dusk-line);
+  background: var(--ink);
   color: var(--lamp);
 }
 
@@ -1289,20 +1421,20 @@ html:not(.js) .chart {
 }
 
 .m-stop {
-  fill: var(--dusk);
-  stroke: var(--lamp);
+  fill: var(--panel);
+  stroke: var(--ink);
   stroke-width: 3.5;
   transition: stroke 0.25s;
 }
 
 .m-name {
   font: 600 16.5px/1 var(--plate);
-  fill: var(--lamp);
+  fill: var(--ink);
   transition: fill 0.25s;
 }
 
 .m-walk {
-  stroke: var(--lamp);
+  stroke: var(--ink);
   stroke-width: 3;
   stroke-dasharray: 0.1 8;
   stroke-linecap: round;
@@ -1314,12 +1446,12 @@ html:not(.js) .chart {
 
 .map.has-pick [data-on]:not(.is-picked) .m-stop,
 .map.has-pick .m-stop[data-on]:not(.is-picked) {
-  stroke: var(--dusk-mark);
+  stroke: #8c98b3;
 }
 
 .map.has-pick [data-on]:not(.is-picked) .m-name,
 .map.has-pick .m-name[data-on]:not(.is-picked) {
-  fill: #8391b2;
+  fill: #5f6c89;
 }
 
 .map-lines {
@@ -1327,7 +1459,7 @@ html:not(.js) .chart {
 }
 
 .line {
-  --colour: var(--lamp);
+  --colour: var(--ink);
 }
 
 .line[data-line="payments"] { --colour: var(--line-payments); }
@@ -1393,7 +1525,7 @@ html:not(.js) .chart {
 }
 
 .line dd {
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
   line-height: 1.4;
 }
 
@@ -1401,7 +1533,6 @@ html:not(.js) .chart {
 
 .past {
   padding-block: var(--section);
-  background-image: linear-gradient(rgb(5 7 13 / 0) calc(100% - 24rem), var(--night));
 }
 
 .past-grid {
@@ -1418,11 +1549,11 @@ html:not(.js) .chart {
 }
 
 .timetable tbody tr {
-  border-top: 1px solid var(--dusk-line);
+  border-top: 1px solid var(--panel-line);
 }
 
 .timetable tbody tr:last-child {
-  border-bottom: 1px solid var(--dusk-line);
+  border-bottom: 1px solid var(--panel-line);
 }
 
 .timetable tbody th {
@@ -1430,18 +1561,18 @@ html:not(.js) .chart {
   padding: 1.05rem 1.25rem 1.05rem 0;
   vertical-align: top;
   font: 500 1.05rem/1.45 var(--plate);
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
 }
 
 .timetable td {
   padding: 1rem 0 1.1rem;
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
 }
 
 .timetable strong {
   display: block;
   font-weight: 600;
-  color: var(--lamp);
+  color: var(--ink);
 }
 
 .own {
@@ -1450,11 +1581,11 @@ html:not(.js) .chart {
 
 .own li {
   padding: 1rem 0 1.1rem;
-  border-top: 1px solid var(--dusk-line);
+  border-top: 1px solid var(--panel-line);
 }
 
 .own li:last-child {
-  border-bottom: 1px solid var(--dusk-line);
+  border-bottom: 1px solid var(--panel-line);
 }
 
 .own a,
@@ -1463,7 +1594,7 @@ html:not(.js) .chart {
 }
 
 .own p {
-  color: var(--lamp-dim);
+  color: var(--ink-dim);
 }
 
 /* ---------- Contact ---------- */
@@ -1477,12 +1608,6 @@ html:not(.js) .chart {
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
-}
-
-/* The sky fades in from the page above it. */
-.yard--end {
-  -webkit-mask-image: linear-gradient(transparent, #000 38%);
-  mask-image: linear-gradient(transparent, #000 38%);
 }
 
 .yard--end.is-still {
@@ -1529,12 +1654,17 @@ html:not(.js) .chart {
   }
 
   .section-head,
-  .return-grid,
   .piece--wide .piece-text,
   .piece--split,
   .past-grid,
   .map {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(0.56rem, 1fr));
+    font-size: 0.9rem;
+    line-height: 1.3rem;
   }
 
   .map-chart {
@@ -1636,6 +1766,38 @@ html:not(.js) .chart {
     grid-column: 2;
   }
 
+  /* Token, then buttons, then checks, so all three fit on one screen. */
+  .demo--gpay {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .demo--gpay .sealed {
+    display: contents;
+  }
+
+  .demo--gpay .demo-controls {
+    order: 1;
+    gap: 0.7rem;
+    margin-top: 0;
+  }
+
+  .demo--gpay .demo-controls .key {
+    padding-inline: 0.7rem;
+    font-size: 0.95rem;
+    font-stretch: 100%;
+  }
+
+  .checks {
+    order: 2;
+  }
+
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(0.45rem, 1fr));
+    font-size: 0.75rem;
+    line-height: 1.02rem;
+  }
+
   .vault-zones {
     font-size: 0.98rem;
   }
@@ -1720,8 +1882,8 @@ html:not(.js) .chart {
   }
 
   [data-tone] {
-    --lamp: #000;
-    --lamp-dim: #333;
+    --fg: #000;
+    --fg-dim: #333;
     color: #000;
     background: none;
   }

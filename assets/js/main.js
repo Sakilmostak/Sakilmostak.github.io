@@ -1,7 +1,7 @@
 import { PayoutSim } from './sim.js';
 import { Hero } from './hero.js';
 import { still } from './draw.js';
-import { startTies } from './ties.js';
+import { startGooglePay } from './googlepay.js';
 import { startLock } from './lock.js';
 import { startGuard } from './guard.js';
 import { startVault } from './vault.js';
@@ -65,7 +65,7 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------- The rest of the page ----------
 
-attempt('Ties', () => startTies($('[data-ties]')));
+attempt('Google Pay', () => startGooglePay($('[data-demo="gpay"]')));
 attempt('Lock', () => startLock($('[data-demo="lock"]')));
 attempt('Guard', () => startGuard($('[data-demo="guard"]')));
 attempt('Vault', () => startVault($('[data-demo="vault"]')));
@@ -99,6 +99,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 const onScroll = () => {
+  const under = sections.findLast((section) => section.getBoundingClientRect().top <= 40) ?? sections[0];
+  bar.classList.toggle('is-panel', under.dataset.tone === 'panel');
   bar.classList.toggle('is-scrolled', window.scrollY > 24);
   const middle = window.innerHeight * 0.4;
   const here = sections.findLast((section) => section.getBoundingClientRect().top <= middle);
