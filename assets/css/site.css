@@ -1602,43 +1602,72 @@ html:not(.js) .chart {
 .end {
   position: relative;
   display: grid;
-  align-items: start;
-  min-height: max(38rem, 100vh);
-  min-height: max(38rem, 100svh);
+  align-items: end;
+  min-height: max(43rem, 100vh);
+  min-height: max(43rem, 100svh);
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
 }
 
-.yard--end.is-still {
-  background: url("../img/yard-wide.webp") 50% 100% / cover;
+.town,
+.town canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.town {
+  z-index: -1;
+}
+
+.town canvas {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.town.is-live canvas {
+  opacity: 1;
+}
+
+.town.is-still {
+  background: url("../img/town.webp") 50% 100% / cover;
 }
 
 .end-copy {
-  padding-block: clamp(6.5rem, 13vw, 10rem) 14rem;
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 1.75rem var(--gap);
+  align-items: end;
+  padding-block: 0 clamp(2.25rem, 7svh, 4.5rem);
 }
 
-.end-copy .lead {
-  margin-top: 1rem;
+.end-title {
+  font-size: clamp(3.25rem, min(10vw, 17svh), 9rem);
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: -0.042em;
+  margin-left: -0.035em;
 }
 
-.end-mail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem 1.5rem;
-  margin-top: 2rem;
+.end-words .lead {
+  margin-top: 1.1rem;
+  color: #d3d9e8;
 }
 
 .end-mail a {
-  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
   font-weight: 500;
 }
 
 .end-links {
   display: flex;
-  gap: 1.75rem;
-  margin-top: 1.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.1rem;
 }
 
 .end-links a {
@@ -1657,7 +1686,8 @@ html:not(.js) .chart {
   .piece--wide .piece-text,
   .piece--split,
   .past-grid,
-  .map {
+  .map,
+  .end-copy {
     grid-template-columns: minmax(0, 1fr);
   }
 

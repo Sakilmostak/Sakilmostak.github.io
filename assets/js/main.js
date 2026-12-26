@@ -8,7 +8,7 @@ import { startVault } from './vault.js';
 import { startDesk } from './desk.js';
 import { startPulls } from './pulls.js';
 import { startStackMap } from './stackmap.js';
-import { startDepartures } from './departures.js';
+import { startTown } from './town.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -25,6 +25,8 @@ const attempt = (name, start) => {
 // ---------- The live model ----------
 
 const RUN_UP = 20; // seconds already played before the page opens
+// Providers that went down in that time: which one, and from when to when.
+const OUTAGES = [[2, 1, 11], [0, 7, 15]];
 
 let epoch = Date.now() - RUN_UP * 1000;
 const sim = new PayoutSim({ now: () => epoch + sim.time * 1000 });
@@ -32,16 +34,16 @@ const sim = new PayoutSim({ now: () => epoch + sim.time * 1000 });
 attempt('Audit trail', () => startDesk($('[data-demo="desk"]'), sim));
 
 for (let i = 0; i < RUN_UP * 60; i++) {
-  if (i === 60) sim.setOnline(2, false, 'model');
-  if (i === 60 * 7) sim.setOnline(0, false, 'model');
-  if (i === 60 * 11) sim.setOnline(2, true, 'model');
-  if (i === 60 * 15) sim.setOnline(0, true, 'model');
+  for (const [lane, from, to] of OUTAGES) {
+    if (i === from * 60) sim.setOnline(lane, false, 'model');
+    if (i === to * 60) sim.setOnline(lane, true, 'model');
+  }
   sim.step(1 / 60);
 }
 
 const hero = attempt('Hero', () => new Hero($('.hero'), sim));
 if (hero?.schedule) hero.schedule.next += sim.time;
-const footer = attempt('Footer', () => startDepartures($('[data-yard-end]')));
+const town = attempt('Town', () => startTown($('.end')));
 
 let last = performance.now();
 const frame = (now) => {
@@ -51,7 +53,7 @@ const frame = (now) => {
   if (!still.matches) {
     sim.step(dt);
     hero?.frame(gap);
-    footer?.(dt);
+    town?.(gap);
   }
   requestAnimationFrame(frame);
 };

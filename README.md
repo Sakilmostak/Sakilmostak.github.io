@@ -10,6 +10,7 @@ It's plain HTML, CSS and JavaScript with no build step. The railway scenes are W
 - The audit trail further down lists the events of that same model.
 - The Google Pay demo does real cryptography (`assets/js/token.js`). The browser locks a token with throwaway keys, then opens it with the same steps as the decryptor I wrote for [Hyperswitch](https://github.com/juspay/hyperswitch).
 - The lock, card-testing guard and vault demos each model a change I shipped in Hyperswitch, and link to it.
+- The town at the end turns its lights on as you arrive, and near your pointer.
 
 Visitors who ask for less motion get still pictures, and the page works without WebGL.
 

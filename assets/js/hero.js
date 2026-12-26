@@ -3,6 +3,7 @@
 
 import { PROVIDERS, TRACK } from './sim.js';
 import { Yard } from './yard.js';
+import { keepPace } from './pace.js';
 import { el, still } from './draw.js';
 
 const HINT = 'Take a provider offline and watch its payouts turn back and find another track.';
@@ -14,7 +15,6 @@ export class Hero {
     this.yardBox = root.querySelector('[data-yard]');
     this.tally = root.querySelector('[data-tally]');
     this.visible = true;
-    this.frames = [];
     this.quietUntil = 0;
 
     try {
@@ -31,6 +31,10 @@ export class Hero {
     this.fit();
     this.yardBox.classList.add('is-live');
     this.schedule = { next: 2.4, lane: 1 };
+    this.pace = keepPace(() => this.yard.scale, (scale) => {
+      this.yard.setScale(scale);
+      this.draw();
+    });
   }
 
   addSignals(holder) {
@@ -168,32 +172,5 @@ export class Hero {
       const [beside, back] = this.close ? [0, 50] : lane < 2 ? [-spot.unit * 0.17, 100] : [spot.unit * 0.2, 0];
       button.style.transform = `translate(calc(${(spot.x + beside).toFixed(1)}px - ${back}%), ${spot.y.toFixed(1)}px)`;
     });
-  }
-
-  /**
-   * Draws fewer pixels if the device can't keep up. If two steps down make no
-   * difference, something else sets the pace, such as a phone saving battery,
-   * so the picture goes back to full sharpness.
-   */
-  pace(gap) {
-    if (this.settled || gap > 0.5) return;
-    this.frames.push(gap);
-    if (this.frames.length < 45) return;
-    const middle = this.frames.sort((a, b) => a - b)[22];
-    this.frames = [];
-    if (middle <= 1 / 42) return;
-
-    const { yard } = this;
-    this.start ??= { middle, scale: yard.scale, steps: 0 };
-    if (this.start.steps === 2 && middle > this.start.middle * 0.85) {
-      yard.setScale(this.start.scale);
-      this.settled = true;
-    } else if (yard.scale > 0.55) {
-      yard.setScale(Math.max(0.55, yard.scale * 0.78));
-      this.start.steps++;
-    } else {
-      this.settled = true;
-    }
-    this.draw();
   }
 }
